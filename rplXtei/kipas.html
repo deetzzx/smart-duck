@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Smart Duck Farm — Kontrol Kipas</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="app-shell">
+
+  <header class="web-navbar">
+    <div class="brand">
+      <svg class="header-duck"><use href="img/logo.png"></use></svg>
+      <span class="header-title">Smart Duck Farm</span>
+    </div>
+
+    <nav class="nav-links">
+      <a href="dashboard.html" class="nav-item"><i class="fa-solid fa-house"></i> Dashboard</a>
+      <a href="kipas.html" class="nav-item active"><i class="fa-solid fa-fan"></i> Kontrol Kipas</a>
+      <a href="pengaturan.html" class="nav-item"><i class="fa-solid fa-sliders"></i> Grafik</a>
+      <a href="profil.html" class="nav-item"><i class="fa-solid fa-circle-user"></i> Profil</a>
+    </nav>
+
+    <div class="navbar-right">
+      <span class="conn-indicator" id="connIndicator">
+        <span class="conn-dot"></span> Terhubung
+      </span>
+      <a href="login.html" class="btn-pill btn-logout-top"><i class="fa-solid fa-right-from-bracket"></i> Logout</a>
+    </div>
+  </header>
+
+  <main class="app-content">
+    <div class="fan-container">
+
+      <!-- 1. KARTU KONTROL & STATUS KIPAS -->
+      <div class="fan-card">
+        <div class="fan-card-header">
+          <div class="fan-card-title">
+            <i class="fa-solid fa-fan"></i> Status & Kontrol Kipas
+          </div>
+        </div>
+        <div class="fan-card-body">
+          
+          <!-- Grid Status Kipas, Suhu, Kelembapan -->
+          <div class="status-card-grid">
+            
+            <div class="status-card">
+              <div class="status-card-info">
+                <span class="status-card-title">Status Kipas</span>
+                <span class="status-card-value" id="fanStatusBadge">--</span>
+              </div>
+              <div class="status-card-icon"><i class="fa-solid fa-fan"></i></div>
+            </div>
+
+            <div class="status-card">
+              <div class="status-card-info">
+                <span class="status-card-title">Suhu Terakhir</span>
+                <span class="status-card-value" id="fanTempRead">-- °C</span>
+              </div>
+              <div class="status-card-icon"><i class="fa-solid fa-temperature-half"></i></div>
+            </div>
+
+            <div class="status-card">
+              <div class="status-card-info">
+                <span class="status-card-title">Kelembapan</span>
+                <span class="status-card-value" id="fanHumidRead">-- %</span>
+              </div>
+              <div class="status-card-icon"><i class="fa-solid fa-droplet"></i></div>
+            </div>
+
+          </div>
+
+          <!-- Tombol Manual Nyalakan / Matikan Kipas dengan Onclick Langsung -->
+          <div class="fan-action-buttons" style="margin-top: 20px;">
+            <button type="button" class="btn-fan btn-fan-on" id="btnFanOn" onclick="handleFanClick('Hidup')">
+              <i class="fa-solid fa-power-off"></i> Nyalakan Kipas
+            </button>
+            <button type="button" class="btn-fan btn-fan-off" id="btnFanOff" onclick="handleFanClick('Mati')">
+              <i class="fa-solid fa-power-off"></i> Matikan Kipas
+            </button>
+          </div>
+
+        </div>
+      </div>
+
+      <!-- 2. KARTU PENGATURAN AMBANG BATAS OTOMATIS (MAX & MIN) -->
+      <div class="fan-card">
+        <div class="fan-card-header">
+          <div class="fan-card-title">
+            <i class="fa-solid fa-sliders"></i> Pengaturan Ambang Batas Otomatis
+          </div>
+        </div>
+        <div class="fan-card-body">
+          <form id="thresholdForm" class="settings-form">
+            <div class="form-grid" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 15px;">
+              
+              <div class="form-group">
+                <label for="thresholdOnInput">Suhu Maksimal (°C)</label>
+                <input type="number" step="0.1" id="thresholdOnInput" class="form-control" placeholder="30.0" required>
+                <small style="color: #666;">Kipas otomatis menyala jika suhu ≥ nilai ini</small>
+              </div>
+
+              <div class="form-group">
+                <label for="thresholdOffInput">Suhu Minimal (°C)</label>
+                <input type="number" step="0.1" id="thresholdOffInput" class="form-control" placeholder="29.0" required>
+                <small style="color: #666;">Kipas otomatis mati jika suhu ≤ nilai ini</small>
+              </div>
+
+              <div class="form-group">
+                <label for="humMaxInput">Kelembapan Maksimal (%)</label>
+                <input type="number" step="1" id="humMaxInput" class="form-control" placeholder="80" required>
+                <small style="color: #666;">Kipas otomatis menyala jika kelembapan ≥ nilai ini</small>
+              </div>
+
+              <div class="form-group">
+                <label for="humMinInput">Kelembapan Minimal (%)</label>
+                <input type="number" step="1" id="humMinInput" class="form-control" placeholder="60" required>
+                <small style="color: #666;">Kipas otomatis mati jika kelembapan ≤ nilai ini</small>
+              </div>
+
+            </div>
+
+            <div style="margin-top: 20px; text-align: right;">
+              <button type="submit" class="btn-pill" style="background-color: #2e4a30; color: #fff; padding: 10px 24px; border: none; border-radius: 8px; cursor: pointer;">
+                <i class="fa-solid fa-floppy-disk"></i> Simpan Pengaturan
+              </button>
+            </div>
+          </form>
+        </div>
+      </div>
+    </div>
+  </main>
+
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>

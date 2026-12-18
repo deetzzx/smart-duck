@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Smart Duck Farm — Dashboard</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute">
+  <symbol id="duck-icon" viewBox="0 0 110 96">
+    <path d="M86 36c0-9.9-8-18-18-18-5.7 0-10.8 2.6-14.2 6.7C49.6 18.7 43.4 15 36.4 15 24.6 15 15 24.6 15 36.4c0 3.8 1 7.4 2.8 10.5C7 50.3 0 59.6 0 70.4 0 84 11 95 24.6 95h44.9C83.6 95 95 83.6 95 69.1c0-9.4-5-17.6-12.4-22.2 2.2-3.3 3.4-7.1 3.4-10.9z"/>
+    <circle cx="90" cy="30" r="3.6" fill="#2e4a30"/>
+    <path d="M98 32.5l13 4.5-13 5.5z"/>
+  </symbol>
+</svg>
+
+<div class="app-shell">
+
+  <header class="web-navbar">
+    <div class="brand">
+      <svg class="header-duck"><use href="img/logo.png"></use></svg>
+      <span class="header-title">Smart Duck Farm</span>
+    </div>
+
+    <nav class="nav-links">
+      <a href="dashboard.html" class="nav-item active"><i class="fa-solid fa-house"></i> Dashboard</a>
+      <a href="kipas.html" class="nav-item"><i class="fa-solid fa-fan"></i> Kontrol Kipas</a>
+      <a href="pengaturan.html" class="nav-item"><i class="fa-solid fa-sliders"></i> Grafik</a>
+      <a href="profil.html" class="nav-item"><i class="fa-solid fa-circle-user"></i> Profil</a>
+    </nav>
+
+    <div class="navbar-right">
+      <span class="conn-indicator" id="connIndicator">
+        <span class="conn-dot"></span> Terhubung
+      </span>
+      <a href="login.html" class="btn-pill btn-logout-top"><i class="fa-solid fa-right-from-bracket"></i> Logout</a>
+    </div>
+  </header>
+
+  <main class="app-content">
+    <div class="dashboard-grid">
+      
+      <!-- Kolom Kiri: Kartu Status Utama -->
+      <div class="grid-col">
+        <div class="status-card-grid">
+
+          <!-- Card Suhu Saat Ini -->
+          <div class="status-card" id="tempBlock">
+            <div class="status-card-info">
+              <span class="status-card-title">Suhu Saat Ini</span>
+              <span class="status-card-value" id="tempValue">-- °C</span>
+            </div>
+            <div class="status-card-icon">
+              <i class="fa-solid fa-temperature-half"></i>
+            </div>
+          </div>
+
+          <!-- Card Status Kipas -->
+          <div class="status-card" id="fanBlockHome">
+            <div class="status-card-info">
+              <span class="status-card-title">Status Kipas</span>
+              <span class="status-card-value" id="fanValueHome">--</span>
+            </div>
+            <div class="status-card-icon">
+              <i class="fa-solid fa-fan"></i>
+            </div>
+          </div>
+
+        </div>
+      </div>
+
+      <!-- Kolom Kanan: History -->
+      <div class="grid-col">
+        <div class="history-card">
+          <div class="history-card-title">History</div>
+          <div class="history-item item-normal">
+            <div class="history-item-title">Rekap 6 Jam Terakhir :</div>
+            <div class="history-item-row"><span>Suhu : 29,5 C</span><span>Waktu : 09.00</span></div>
+            <div class="history-item-row"><span>Status Kipas : Mati</span><span>Status : Normal</span></div>
+          </div>
+          
+          <div class="history-item item-normal">
+            <div class="history-item-title">Rekap 12 Jam Terakhir :</div>
+            <div class="history-item-row"><span>Suhu : 28,5 C</span><span>Waktu : 09.00</span></div>
+            <div class="history-item-row"><span>Status Kipas : Mati</span><span>Status : Normal</span></div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </main>
+
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,564 @@
+/*SMART DUCK FARM — STYLE WEB DASHBOARD */
+:root {
+  --green: #4CAF50;
+  --green-dark: #3d8b40;
+  --green-card: #7fc98a;
+  --green-card-soft: #eaf6ea;
+
+  --red: #c0524e;
+  --red-dark: #a8433f;
+  --red-card: #d8837e;
+  --red-card-soft: #fbe8e7;
+
+  --blue-card: #6a95cf;
+  --blue-card-soft: #e8eef9;
+
+  --gray-canvas: #f4f6f4;
+  --text-dark: #263229;
+  --text-muted: #7c8880;
+  --border-soft: #e2e6e2;
+
+  --radius-lg: 16px;
+  --radius-md: 10px;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  font-family: "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  color: var(--text-dark);
+  background: var(--gray-canvas);
+  min-height: 100vh;
+}
+
+h1, h2 { margin: 0; }
+
+/* ============ SCREENS FULLPAGE (login) ============ */
+.screen {
+  position: fixed;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  background: var(--gray-canvas);
+  z-index: 100;
+}
+
+.login-box {
+  width: 100%;
+  max-width: 380px;
+  padding: 36px 28px;
+  background: #fff;
+  border-radius: var(--radius-lg);
+  box-shadow: 0 10px 30px rgba(0,0,0,0.06);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+}
+
+.login-duck {
+  width: 64px;
+  height: 64px;
+  color: var(--green);
+  fill: currentColor;
+  margin-bottom: 10px;
+}
+
+.login-box h1 {
+  font-size: 18px;
+  font-weight: 800;
+  color: var(--text-dark);
+  margin-bottom: 24px;
+}
+
+#loginForm { width: 100%; display: flex; flex-direction: column; gap: 14px; }
+
+.input-pill {
+  width: 100%;
+  padding: 12px 18px;
+  border-radius: 24px;
+  border: 1px solid var(--border-soft);
+  background: #f7f8f7;
+  font-size: 13.5px;
+  color: var(--text-dark);
+}
+.input-pill:focus { outline: none; border-color: var(--green); }
+
+.password-field { position: relative; }
+.password-field i {
+  position: absolute;
+  right: 18px;
+  top: 50%;
+  transform: translateY(-50%);
+  color: var(--text-muted);
+  cursor: pointer;
+}
+
+.btn-pill {
+  border: none;
+  border-radius: 24px;
+  padding: 12px 20px;
+  font-size: 14px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: filter 0.15s ease, transform 0.05s ease;
+  display: inline-block;
+  text-align: center;
+  text-decoration: none;
+}
+.btn-pill:active { transform: scale(0.98); }
+.btn-block { width: 100%; }
+
+.btn-green { background: var(--green); color: #fff; }
+.btn-green:hover { filter: brightness(0.96); }
+.btn-red { background: var(--red); color: #fff; }
+.btn-red:hover { filter: brightness(0.96); }
+
+/* ============ APP SHELL DASHBOARD WEB ============ */
+.app-shell {
+  background-image: url(img/clean.png);
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+}
+
+/* ---- Navbar Atas ---- */
+.web-navbar {
+  background: var(--green);
+  color: #fff;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 12px 32px;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+}
+.brand { display: flex; align-items: center; gap: 10px; }
+.header-duck { width: 28px; height: 28px; color: #fff; fill: currentColor; }
+.header-title { font-weight: 800; font-size: 18px; }
+
+.nav-links { display: flex; gap: 8px; }
+.nav-item {
+  background: none;
+  border: none;
+  color: rgba(255,255,255,0.8);
+  font-size: 14px;
+  font-weight: 600;
+  padding: 8px 16px;
+  border-radius: 20px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  text-decoration: none;
+  transition: all 0.2s ease;
+}
+.nav-item.active, .nav-item:hover { color: #fff; background: rgba(255,255,255,0.2); }
+
+.navbar-right { display: flex; align-items: center; gap: 20px; }
+.conn-indicator { font-size: 13px; font-weight: 600; display: flex; align-items: center; gap: 8px; }
+.conn-dot {
+  width: 10px; height: 10px; border-radius: 50%;
+  background: #baf0ba;
+  box-shadow: 0 0 0 3px rgba(255,255,255,0.22);
+}
+.conn-dot.offline { background: #f0b6b6; }
+
+.btn-logout-top {
+  background: rgba(255, 255, 255, 0.15);
+  color: #fff;
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  padding: 8px 16px;
+  font-size: 13px;
+  text-decoration: none;
+}
+.btn-logout-top:hover { background: rgba(255, 255, 255, 0.25); }
+
+/* ---- Main Content Area ---- */
+.app-content {
+  flex: 1;
+  max-width: 1200px;
+  width: 100%;
+  margin: 0 auto;
+  padding: 28px 20px;
+}
+
+/* ---- Layout Grid Multi-Kolom Dashboard ---- */
+.dashboard-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 20px;
+}
+
+.grid-col {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+/* ============ DASHBOARD STATUS CARDS (SUHU & STATUS KIPAS) ============ */
+.status-card-grid {
+  display: grid;
+  grid-template-columns: 1fr; /* Mengubah grid menjadi 1 kolom vertikal ke bawah */
+  gap: 16px;
+  margin-bottom: 20px;
+}
+
+.status-card {
+  background: #ffffff;
+  border-radius: var(--radius-lg);
+  padding: 20px 24px;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.05);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  transition: all 0.3s ease;
+  border-left: 6px solid var(--green);
+  width: 100%; /* Memastikan setiap card berukuran sama besar memenuhi lebar kontainer */
+}
+
+.status-card-info {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.status-card-title {
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--text-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+/* Teks Nilai dengan Efek Bubble / Pill */
+.status-card-value {
+  font-size: 22px;
+  font-weight: 800;
+  color: var(--green-dark);
+  background: var(--green-card-soft);
+  padding: 6px 16px;
+  border-radius: 20px;
+  display: inline-block;
+  box-shadow: inset 0 0 0 1px rgba(76, 175, 80, 0.2);
+  width: fit-content;
+  transition: all 0.3s ease;
+}
+
+.status-card-icon {
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  background: var(--green-card-soft);
+  color: var(--green-dark);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 22px;
+}
+
+/* Warna Dinamis & Bubble Variant untuk PANAS */
+.status-card.status-panas {
+  border-left-color: var(--red);
+  background: #fff5f5;
+}
+.status-card.status-panas .status-card-value {
+  color: var(--red-dark);
+  background: var(--red-card-soft);
+  box-shadow: inset 0 0 0 1px rgba(192, 82, 78, 0.2);
+}
+.status-card.status-panas .status-card-icon {
+  background: var(--red-card-soft);
+  color: var(--red-dark);
+}
+
+/* Warna Dinamis & Bubble Variant untuk DINGIN */
+.status-card.status-dingin {
+  border-left-color: var(--blue-card);
+  background: #f0f5ff;
+}
+.status-card.status-dingin .status-card-value {
+  color: var(--blue-card);
+  background: var(--blue-card-soft);
+  box-shadow: inset 0 0 0 1px rgba(106, 149, 207, 0.2);
+}
+.status-card.status-dingin .status-card-icon {
+  background: var(--blue-card-soft);
+  color: var(--blue-card);
+}
+
+/* ---- History cards ---- */
+.history-card {
+  background: var(--green-card-soft);
+  border-radius: var(--radius-lg);
+  padding: 20px;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+.history-card-title {
+  font-weight: 800;
+  color: var(--green-dark);
+  font-size: 16px;
+  margin-bottom: 14px;
+}
+.history-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+.history-item {
+  background: #fff;
+  border-radius: var(--radius-md);
+  padding: 12px 14px;
+  font-size: 12px;
+  color: var(--text-dark);
+}
+.history-item-title { font-weight: 800; margin-bottom: 6px; }
+.history-item-row { display: flex; justify-content: space-between; gap: 8px; color: var(--text-muted); }
+.history-item-row span:first-child { color: var(--text-dark); font-weight: 600; }
+
+.history-item.item-panas { background: var(--red-card-soft); }
+.history-item.item-dingin { background: var(--blue-card-soft); }
+
+/* ---- Switch & Toggle ---- */
+.toggle-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background: var(--green-card-soft);
+  border-radius: var(--radius-md);
+  padding: 12px 16px;
+  margin-bottom: 8px;
+}
+.toggle-label { font-size: 13px; font-weight: 700; color: var(--text-dark); }
+
+.switch { position: relative; display: inline-block; width: 46px; height: 25px; flex-shrink: 0; }
+.switch input { opacity: 0; width: 0; height: 0; }
+.slider {
+  position: absolute; inset: 0; background: #ccc; border-radius: 34px; cursor: pointer; transition: 0.25s;
+}
+.slider::before {
+  content: ""; position: absolute; height: 19px; width: 19px; left: 3px; bottom: 3px;
+  background: #fff; border-radius: 50%; transition: 0.25s; box-shadow: 0 1px 3px rgba(0,0,0,0.3);
+}
+.switch input:checked + .slider { background: var(--green); }
+.switch input:checked + .slider::before { transform: translateX(21px); }
+
+/* ---- Grafik Harian ---- */
+.mini-chart-card {
+  background: #fff;
+  padding: 20px;
+  border-radius: var(--radius-lg);
+  box-shadow: 0 2px 8px rgba(0,0,0,0.02);
+}
+.mini-chart-title { font-size: 14px; font-weight: 800; color: var(--text-dark); margin-bottom: 12px; }
+.chart-wrapper { height: 280px; position: relative; }
+
+/* ---- Profile ---- */
+.profile-card {
+  background: var(--green-card);
+  border-radius: var(--radius-lg);
+  padding: 40px;
+  display: flex;
+  align-items: center;
+  gap: 32px;
+  color: #fff;
+  max-width: 600px;
+  margin: 0 auto;
+}
+.profile-avatar {
+  width: 90px;
+  height: 90px;
+  border-radius: 50%;
+  background: #fff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 40px;
+  color: var(--green-card);
+  flex-shrink: 0;
+}
+.profile-info { width: 100%; display: flex; flex-direction: column; gap: 12px; }
+.profile-row { font-size: 15px; font-weight: 600; }
+.profile-label { font-weight: 800; margin-right: 6px; }
+
+/* ============ KONTROL & RIWAYAT KIPAS (KIPAS.HTML) ============ */
+.fan-container {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  max-width: 900px;
+  margin: 0 auto;
+}
+
+.fan-card {
+  background: #ffffff;
+  border-radius: var(--radius-lg);
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.05);
+  padding: 24px 28px;
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.fan-card-header {
+  border-bottom: 2px solid var(--border-soft);
+  padding-bottom: 12px;
+}
+
+.fan-card-title {
+  font-size: 18px;
+  font-weight: 800;
+  color: var(--text-dark);
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.fan-card-title i {
+  color: var(--green);
+}
+
+.fan-card-body {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.fan-status-box {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-size: 15px;
+  font-weight: 600;
+}
+
+.fan-status-label {
+  color: var(--text-muted);
+}
+
+.fan-status-badge {
+  font-size: 14px;
+  font-weight: 800;
+  padding: 6px 16px;
+  border-radius: 20px;
+  display: inline-block;
+}
+
+.fan-status-badge.hidup {
+  background-color: var(--green-card-soft);
+  color: var(--green-dark);
+}
+
+.fan-status-badge.mati {
+  background-color: var(--red-card-soft);
+  color: var(--red-dark);
+}
+
+.fan-action-buttons {
+  display: flex;
+  gap: 12px;
+  margin-top: 6px;
+}
+
+.btn-fan {
+  color: #ffffff;
+  border: none;
+  border-radius: 24px;
+  padding: 12px 24px;
+  font-size: 14px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: filter 0.2s ease, transform 0.05s ease;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.btn-fan:hover {
+  filter: brightness(0.92);
+}
+
+.btn-fan:active {
+  transform: scale(0.98);
+}
+
+.btn-fan-on {
+  background-color: var(--green);
+}
+
+.btn-fan-off {
+  background-color: var(--red);
+}
+
+/* PENGATURAN AMBANG BATAS OTOMATIS */
+.threshold-form-container {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.threshold-container-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+}
+
+.threshold-group {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.threshold-group label {
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--text-dark);
+}
+
+/* Tabel Riwayat Kipas */
+.fan-history-table {
+  width: 100%;
+  border-collapse: collapse;
+  text-align: left;
+  font-size: 14px;
+}
+
+.fan-history-table th {
+  padding: 12px;
+  border-bottom: 2px solid var(--border-soft);
+  color: var(--text-dark);
+  font-weight: 800;
+}
+
+.fan-history-table td {
+  padding: 12px;
+  border-bottom: 1px solid var(--border-soft);
+  color: var(--text-dark);
+}
+
+.fan-history-table tbody tr:hover {
+  background-color: var(--green-card-soft);
+}
+
+.table-loading {
+  text-align: center;
+  color: var(--text-muted);
+  padding: 20px !important;
+}
+
+/* Responsif untuk Layar Tablet/Layar Kecil */
+@media (max-width: 768px) {
+  .web-navbar { flex-direction: column; gap: 12px; padding: 16px; }
+  .dashboard-grid, .history-grid, .threshold-container-grid, .status-card-grid { grid-template-columns: 1fr; }
+  .profile-card { flex-direction: column; text-align: center; }
+  .fan-action-buttons { flex-direction: column; }
+  .btn-fan { width: 100%; justify-content: center; }
+}
